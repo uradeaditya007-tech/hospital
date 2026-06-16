@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePlus Hospital</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f5f7fa;
+}
+
+/* Header */
+header{
+    background:#0066cc;
+    color:#fff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 5%;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    flex-wrap:wrap;
+}
+
+nav ul li{
+    margin-left:20px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav ul li a:hover{
+    color:gold;
+}
+
+/* Slideshow */
+.hero-slider{
+    position:relative;
+    height:90vh;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.slide::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+}
+
+.slide-content{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    z-index:2;
+}
+
+.slide-content h1{
+    font-size:55px;
+}
+
+.slide-content p{
+    margin:20px 0;
+    font-size:20px;
+}
+
+.btn{
+    background:#0066cc;
+    color:white;
+    text-decoration:none;
+    padding:12px 25px;
+    border-radius:5px;
+}
+
+/* Sections */
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    color:#0066cc;
+    margin-bottom:40px;
+}
+
+/* About */
+.about{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+    align-items:center;
+}
+
+.about img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Cards */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    transition:.3s;
+}
+
+/* Doctors */
+.doctor img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Form */
+form{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+form input,
+form select,
+form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+form button{
+    background:#0066cc;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* Feedback */
+.feedback{
+    border-left:5px solid #0066cc;
+}
+
+/* Contact */
+.contact{
+    text-align:center;
+    background:#eaf3ff;
+}
+
+/* Footer */
+footer{
+    background:#003366;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+header{
+    flex-direction:column;
+}
+
+.about{
+    grid-template-columns:1fr;
+}
+
+.slide-content h1{
+    font-size:35px;
+}
+
+.slide-content p{
+    font-size:16px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🏥 CarePlus Hospital</div>
+
+<nav>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#doctors">Doctors</a></li>
+<li><a href="#appointment">Appointment</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#feedback">Feedback</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Home Slideshow -->
+<section class="hero-slider" id="home">
+
+<div class="slide active">
+<img src="hospitalimg2.webp" alt="">
+<div class="slide-content">
+<h1>Your Health, Our Priority</h1>
+<p>Advanced Healthcare With Compassion</p>
+<a href="#appointment" class="btn">Book Appointment</a>
+</div>
+</div>
+
+<div class="slide">
+<img src="bg3.jpg" alt="">
+<div class="slide-content">
+<h1>24/7 Emergency Services</h1>
+<p>Fast & Reliable Medical Support</p>
+</div>
+</div>
+
+<div class="slide">
+<img src="bg2.jpg" alt="">
+<div class="slide-content">
+<h1>Expert Doctors</h1>
+<p>World-Class Specialists & Technology</p>
+</div>
+</div>
+
+</section>
+
+<!-- About -->
+<section id="about">
+<h2 class="section-title">About Us</h2>
+
+<div class="about">
+<img src="aboutus.jpg">
+
+<div>
+<h3>Welcome To CarePlus Hospital</h3>
+<br>
+<p>
+CarePlus Hospital provides comprehensive healthcare services with
+modern facilities, advanced technology, and experienced doctors.
+</p>
+
+<br>
+
+<p>
+✔ 24/7 Emergency Care<br>
+✔ Experienced Specialists<br>
+✔ Advanced Diagnostics<br>
+✔ Patient-Centered Care
+</p>
+</div>
+</div>
+</section>
+
+<!-- Services -->
+<section id="services">
+<h2 class="section-title">Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Emergency Care</h3>
+<p>24/7 ambulance and trauma services.</p>
+</div>
+
+<div class="card">
+<h3>Cardiology</h3>
+<p>Advanced heart care treatments.</p>
+</div>
+
+<div class="card">
+<h3>Neurology</h3>
+<p>Brain and nervous system care.</p>
+</div>
+
+<div class="card">
+<h3>Pediatrics</h3>
+<p>Special healthcare for children.</p>
+</div>
+
+<div class="card">
+<h3>Orthopedics</h3>
+<p>Bone and joint treatments.</p>
+</div>
+
+<div class="card">
+<h3>Radiology</h3>
+<p>MRI, CT Scan and diagnostics.</p>
+</div>
+
+</div>
+</section>
+
+<!-- Doctors -->
+<section id="doctors">
+<h2 class="section-title">Our Doctors</h2>
+
+<div class="grid">
+
+<div class="card doctor">
+<img src="https://via.placeholder.com/300">
+<h3>Dr. John Smith</h3>
+<p>Cardiologist</p>
+</div>
+
+<div class="card doctor">
+<img src="https://via.placeholder.com/300">
+<h3>Dr. Sarah Johnson</h3>
+<p>Neurologist</p>
+</div>
+
+<div class="card doctor">
+<img src="https://via.placeholder.com/300">
+<h3>Dr. Michael Lee</h3>
+<p>Orthopedic Surgeon</p>
+</div>
+
+</div>
+</section>
+
+<!-- Appointment -->
+<section id="appointment">
+<h2 class="section-title">Book Appointment</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<select required>
+<option>Select Department</option>
+<option>Cardiology</option>
+<option>Neurology</option>
+<option>Pediatrics</option>
+<option>Orthopedics</option>
+</select>
+
+<input type="date" required>
+
+<textarea rows="4" placeholder="Message"></textarea>
+
+<button type="submit">Book Appointment</button>
+
+</form>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+<h2 class="section-title">Hospital Gallery</h2>
+
+<div class="gallery">
+
+<img src="img34.jpg">
+
+<img src="bg3.jpg">
+
+<img src="bg2.jpg">
+
+<img src="aboutus.jpg">
+
+</div>
+</section>
+
+<!-- Feedback -->
+<section id="feedback">
+<h2 class="section-title">Patient Feedback</h2>
+
+<div class="grid">
+
+<div class="card feedback">
+⭐⭐⭐⭐⭐
+<p>"Excellent doctors and friendly staff."</p>
+<h4>- Rahul Sharma</h4>
+</div>
+
+<div class="card feedback">
+⭐⭐⭐⭐⭐
+<p>"Clean hospital and fast treatment."</p>
+<h4>- Priya Patel</h4>
+</div>
+
+<div class="card feedback">
+⭐⭐⭐⭐⭐
+<p>"Outstanding healthcare services."</p>
+<h4>- Amit Verma</h4>
+</div>
+
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+<h2 class="section-title">Contact Us</h2>
+
+<p><strong>📍 Address:</strong> Main Road, Healthcare City</p>
+<br>
+<p><strong>📞 Phone:</strong> +91 98765 43210</p>
+<br>
+<p><strong>✉ Email:</strong> info@careplushospital.com</p>
+<br>
+<p><strong>🚑 Emergency:</strong> 108</p>
+
+</section>
+
+<footer>
+<p>© 2026 CarePlus Hospital. All Rights Reserved.</p>
+</footer>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}, 4000);
+</script>
+
+</body>
+</html>
+<!-- Contact -->
+
+<section id="contact" class="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+```
+<p><strong>📍 Address:</strong> Main Road, Healthcare City</p>
+<br>
+
+<p>
+    <strong>📞 Phone:</strong>
+    <a href="tel:+919876543210">+91 98765 43210</a>
+</p>
+<br>
+
+<p>
+    <strong>✉ Email:</strong>
+    <a href="mailto:info@careplushospital.com">
+        info@careplushospital.com
+    </a>
+</p>
+<br>
+
+<p><strong>🚑 Emergency:</strong> 108</p>
+
+<br><br>
+
+<h3 style="color:#0066cc;">Our Location</h3>
+<br>
+
+<iframe
+    src="https://www.google.com/maps?q=Mul,Chandrapur,Maharashtra&output=embed"
+    width="100%"
+    height="350"
+    style="border:0;border-radius:10px;max-width:900px;"
+    allowfullscreen
+    loading="lazy">
+</iframe>
+```
+
+</section>

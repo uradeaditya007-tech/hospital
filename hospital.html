@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Care Hospital</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+}
+
+/* Navigation */
+nav{
+    background:#0077b6;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+    justify-content:center;
+    gap:30px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#ffd60a;
+}
+
+/* Hero Section */
+.hero{
+    height:90vh;
+    background:linear-gradient(rgba(0,119,182,0.7),
+    rgba(0,119,182,0.7)),
+    url('bg3.jpg');
+    background-size:cover;"
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+}
+
+.hero-content h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero-content p{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+.btn{
+    display:inline-block;
+    padding:12px 25px;
+    background:#ffd60a;
+    color:#000;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+}
+
+/* Sections */
+section{
+    padding:70px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+    color:#0077b6;
+    font-size:35px;
+}
+
+/* About */
+.about{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    align-items:center;
+}
+
+.about img{
+    width:450px;
+    max-width:100%;
+    border-radius:10px;
+}
+
+.about-text{
+    flex:1;
+    line-height:1.8;
+}
+
+/* Doctors */
+.doctor-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.doctor-card{
+    background:white;
+    padding:20px;
+    text-align:center;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.doctor-card img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:15px;
+}
+
+/* Services */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.service-card{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Appointment */
+.appointment-form{
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    max-width:700px;
+    margin:auto;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.appointment-form button{
+    background:#0077b6;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+/* Gallery */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    border-radius:10px;
+}
+
+/* Feedback */
+.feedback-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.feedback-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Location */
+.map{
+    width:100%;
+    height:450px;
+    border:none;
+    border-radius:10px;
+}
+
+/* Footer */
+footer{
+    background:#023e8a;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:30px;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#doctors">Doctors</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#appointment">Appointment</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#feedback">Patient Feedback</a></li>
+        <li><a href="#location">Location</a></li>
+    </ul>
+</nav>
+
+<!-- Home -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>City Care Hospital</h1>
+        <p>Your Health Is Our Priority</p>
+        <a href="#appointment" class="btn">Book Appointment</a>
+    </div>
+</section>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">About Us</h2>
+    <div class="about">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0" alt="">
+        <div class="about-text">
+            <p>
+                City Care Hospital is dedicated to providing world-class
+                healthcare services with advanced medical technology and
+                experienced healthcare professionals.
+            </p>
+            <br>
+            <p>
+                We offer 24/7 emergency services, specialist consultations,
+                diagnostics, surgery, and patient-centered care.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Doctors -->
+<section id="doctors">
+    <h2 class="section-title">Our Doctors</h2>
+
+    <div class="doctor-container">
+
+        <div class="doctor-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg">
+            <h3>Dr. John Smith</h3>
+            <p>Cardiologist</p>
+        </div>
+
+        <div class="doctor-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg">
+            <h3>Dr. Emily Johnson</h3>
+            <p>Neurologist</p>
+        </div>
+
+        <div class="doctor-card">
+            <img src="https://randomuser.me/api/portraits/men/55.jpg">
+            <h3>Dr. Michael Lee</h3>
+            <p>Orthopedic Surgeon</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services">
+
+        <div class="service-card">
+            <h3>Emergency Care</h3>
+            <p>24/7 emergency support.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Diagnostics</h3>
+            <p>Advanced laboratory and imaging services.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Surgery</h3>
+            <p>Modern operation theaters and specialists.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Pharmacy</h3>
+            <p>Complete medication support.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- Appointment -->
+<section id="appointment">
+    <h2 class="section-title">Book Appointment</h2>
+
+    <form class="appointment-form">
+
+        <input type="text" placeholder="Full Name" required>
+
+        <input type="email" placeholder="Email Address" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select>
+            <option>Select Department</option>
+            <option>Cardiology</option>
+            <option>Neurology</option>
+            <option>Orthopedics</option>
+            <option>Pediatrics</option>
+        </select>
+
+        <input type="date">
+
+        <textarea rows="5" placeholder="Describe your problem"></textarea>
+
+        <button type="submit">Book Appointment</button>
+
+    </form>
+</section>
+
+<!-- Gallery -->
+<section id="gallery">
+    <h2 class="section-title">Hospital Gallery</h2>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309">
+        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514">
+        <img src="https://images.unsplash.com/photo-1538108149393-fbbd81895907">
+    </div>
+</section>
+
+<!-- Feedback -->
+<section id="feedback">
+    <h2 class="section-title">Patient Feedback</h2>
+
+    <div class="feedback-container">
+
+        <div class="feedback-card">
+            <h3>★★★★★</h3>
+            <p>
+                Excellent doctors and nursing staff. Highly recommended.
+            </p>
+            <strong>- Sarah Williams</strong>
+        </div>
+
+        <div class="feedback-card">
+            <h3>★★★★★</h3>
+            <p>
+                Quick treatment and modern facilities.
+            </p>
+            <strong>- Robert Thomas</strong>
+        </div>
+
+        <div class="feedback-card">
+            <h3>★★★★☆</h3>
+            <p>
+                Very professional team and clean environment.
+            </p>
+            <strong>- Priya Sharma</strong>
+        </div>
+
+    </div>
+</section>
+
+<!-- Location -->
+<section id="location">
+    <h2 class="section-title">Our Location</h2>
+
+    <iframe
+        class="map"
+        src="https://maps.google.com/maps?q=mumbai&t=&z=13&ie=UTF8&iwloc=&output=embed">
+    </iframe>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 City Care Hospital | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
+<!-- Contact -->
+<section id="contact">
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>City Care Hospital</h3>
+            <p>📍 123 Medical Road, Mumbai, India</p>
+            <p>📞 +91 98765 43210</p>
+            <p>🚑 Emergency: +91 98765 00000</p>
+            <p>✉ info@citycarehospital.com</p>
+            <p>🕒 Open 24 Hours</p>
+        </div>
+
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <input type="tel" placeholder="Phone Number">
+            <textarea rows="5" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+    </div>
+</section>
